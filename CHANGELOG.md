@@ -5,7 +5,72 @@ All notable changes to `laravel-errly` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/jeromecoloma/laravel-errly/compare/v1.1.6...HEAD)
+## [Unreleased](https://github.com/jeromecoloma/laravel-errly/compare/v2.2.0...HEAD)
+
+## [v2.2.0](https://github.com/jeromecoloma/laravel-errly/compare/v2.1.0...v2.2.0) - 2026-12-16
+
+#### Behaviour change
+
+Errly now collects less request data by default. With ERRLY_INCLUDE_REQUEST on, error context keeps only the request URL and method. Request input, client IP and user agent were never shown by the built-in Slack or Errly app channels, so nothing changes in those messages.
+Custom channels that read context['request']['input'], ['ip'] or ['user_agent'] must opt in: set ERRLY_INCLUDE_INPUT=true (sensitive_fields are still redacted) or ERRLY_INCLUDE_CLIENT_INFO=true. If you published config/errly.php, add the include_input and include_client_info keys to its context section.
+
+#### Security
+
+composer.lock updated to clear all composer audit advisories (dev dependencies only; no constraint changes).
+
+### What's Changed
+
+* Collect request input and client info only when opted in by @jeromecoloma in https://github.com/jeromecoloma/laravel-errly/pull/55
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v2.1.0...v2.2.0
+
+## [v2.1.0](https://github.com/jeromecoloma/laravel-errly/compare/v2.0.0...v2.1.0) - 2026-11-26
+
+### What's Changed
+
+* feat: send error reports to the Errly app, encrypted by @jeromecoloma in https://github.com/jeromecoloma/laravel-errly/pull/54
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v2.0.0...v2.1.0
+
+## [v2.0.0](https://github.com/jeromecoloma/laravel-errly/compare/v1.2.2...v2.0.0) - 2026-11-12
+
+### What's Changed
+
+* feat!: redact SQL values from database errors posted to Slack by @jeromecoloma in https://github.com/jeromecoloma/laravel-errly/pull/53
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.2.2...v2.0.0
+
+## [v1.2.2](https://github.com/jeromecoloma/laravel-errly/compare/v1.2.1...v1.2.2) - 2026-11-04
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.2.1...v1.2.2
+
+## [v1.2.1](https://github.com/jeromecoloma/laravel-errly/compare/v1.2.0...v1.2.1) - 2026-09-23
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.2.0...v1.2.1
+
+## [v1.2.0](https://github.com/jeromecoloma/laravel-errly/compare/v1.1.9...v1.2.0) - 2026-09-22
+
+### What's Changed
+
+* feat: add scheduler and queue heartbeats with a Healthchecks.io client by @jeromecoloma in https://github.com/jeromecoloma/laravel-errly/pull/52
+
+### New Contributors
+
+* @jeromecoloma made their first contribution in https://github.com/jeromecoloma/laravel-errly/pull/52
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.1.9...v1.2.0
+
+## [v1.1.9](https://github.com/jeromecoloma/laravel-errly/compare/v1.1.8...v1.1.9) - 2026-08-23
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.1.8...v1.1.9
+
+## [v1.1.8](https://github.com/jeromecoloma/laravel-errly/compare/v1.1.7...v1.1.8) - 2026-06-21
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.1.7...v1.1.8
+
+## [v1.1.7](https://github.com/jeromecoloma/laravel-errly/compare/v1.1.6...v1.1.7) - 2026-05-31
+
+**Full Changelog**: https://github.com/jeromecoloma/laravel-errly/compare/v1.1.6...v1.1.7
 
 ## [1.1.6](https://github.com/jeromecoloma/laravel-errly/compare/v1.1.5...v1.1.6) - 2026-05-26
 
