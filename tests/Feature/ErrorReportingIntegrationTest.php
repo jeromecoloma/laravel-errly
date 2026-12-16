@@ -52,6 +52,7 @@ class ErrorReportingIntegrationTest extends TestCase
     public function test_it_reports_critical_exceptions_with_proper_context()
     {
         Notification::fake();
+        config(['errly.context.include_input' => true]);
 
         $exception = new TypeError('Type error occurred');
 
@@ -245,6 +246,7 @@ class ErrorReportingIntegrationTest extends TestCase
     public function test_it_redacts_sensitive_data_from_request_context()
     {
         Notification::fake();
+        config(['errly.context.include_input' => true]);
 
         $exception = new RuntimeException('Test exception');
 

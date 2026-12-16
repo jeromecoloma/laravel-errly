@@ -3,8 +3,10 @@
 namespace Errly\LaravelErrly\Tests\Unit;
 
 use Errly\LaravelErrly\Notifications\SlackErrorNotification;
+use Errly\LaravelErrly\Services\ErrorContextService;
 use Errly\LaravelErrly\Tests\TestCase;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\SlackMessage;
 use PDOException;
 use RuntimeException;
@@ -114,6 +116,23 @@ class SlackErrorNotificationTest extends TestCase
         $this->assertEquals('production', $fields['Environment']);
         $this->assertEquals('web-server-01', $fields['Server']);
         $this->assertEquals('Anonymous', $fields['User']);
+    }
+
+    public function test_it_shows_url_and_method_from_default_request_context()
+    {
+        $request = Request::create('https://example.com/checkout', 'POST', [
+            'billing_first_name' => 'Jane',
+            'billing_email' => 'jane@example.com',
+            'billing_address' => '1 Example Street',
+        ]);
+        $this->app->instance('request', $request);
+
+        $context = (new ErrorContextService)->gather();
+        $notification = new SlackErrorNotification(new RuntimeException('Checkout failed'), $context);
+        $fields = $notification->toSlack(null)->attachments[0]->fields;
+
+        $this->assertEquals('https://example.com/checkout', $fields['URL']);
+        $this->assertEquals('POST', $fields['Method']);
     }
 
     public function test_it_includes_user_info_when_available()

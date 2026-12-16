@@ -216,6 +216,13 @@ Errly redacts passwords, strips authorization headers, and sanitizes nested requ
 
 Database errors are posted with the failed query's placeholders (`?`) instead of its values, and values the database repeats in its error (such as a duplicate key) show as `[REDACTED]`. To post the values, set `ERRLY_REDACT_SQL_BINDINGS=false`.
 
+With `ERRLY_INCLUDE_REQUEST=true` (the default), Errly records the request URL and method, and the built-in Slack and Errly app channels show only those two. Request input, IP address and user agent are never sent by the built-in channels. They are only collected for custom channels that read `$report->context['request']`, and are off by default since v2.2.0. Turn them on if a custom channel needs them:
+
+```env
+ERRLY_INCLUDE_INPUT=true        # request input as context['request']['input'], sensitive_fields redacted
+ERRLY_INCLUDE_CLIENT_INFO=true  # context['request']['ip'] and ['user_agent']
+```
+
 ### Performance
 
 - **Rate limiting** - prevents notification spam

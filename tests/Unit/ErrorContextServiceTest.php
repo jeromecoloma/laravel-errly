@@ -176,6 +176,8 @@ class ErrorContextServiceTest extends TestCase
     public function test_it_includes_request_context_when_available()
     {
         config(['errly.context.include_request' => true]);
+        config(['errly.context.include_input' => true]);
+        config(['errly.context.include_client_info' => true]);
 
         $request = Request::create(
             'https://example.com/test?param=value',
@@ -201,6 +203,54 @@ class ErrorContextServiceTest extends TestCase
         $this->assertArrayHasKey('input', $context['request']);
     }
 
+    public function test_it_collects_only_url_and_method_by_default()
+    {
+        $request = Request::create(
+            'https://example.com/checkout',
+            'POST',
+            [
+                'billing_first_name' => 'Jane',
+                'billing_email' => 'jane@example.com',
+                'billing_address' => '1 Example Street',
+            ],
+            [],
+            [],
+            [
+                'HTTP_USER_AGENT' => 'Test Agent',
+                'REMOTE_ADDR' => '192.168.1.1',
+            ]
+        );
+
+        $this->app->instance('request', $request);
+
+        $context = $this->contextService->gather();
+
+        $this->assertEquals('https://example.com/checkout', $context['request']['url']);
+        $this->assertEquals('POST', $context['request']['method']);
+        $this->assertArrayNotHasKey('input', $context['request']);
+        $this->assertArrayNotHasKey('ip', $context['request']);
+        $this->assertArrayNotHasKey('user_agent', $context['request']);
+    }
+
+    public function test_it_includes_client_info_when_enabled()
+    {
+        config(['errly.context.include_request' => true]);
+        config(['errly.context.include_client_info' => true]);
+
+        $request = Request::create('/test', 'GET', [], [], [], [
+            'HTTP_USER_AGENT' => 'Test Agent',
+            'REMOTE_ADDR' => '192.168.1.1',
+        ]);
+
+        $this->app->instance('request', $request);
+
+        $context = $this->contextService->gather();
+
+        $this->assertEquals('192.168.1.1', $context['request']['ip']);
+        $this->assertEquals('Test Agent', $context['request']['user_agent']);
+        $this->assertArrayNotHasKey('input', $context['request']);
+    }
+
     public function test_it_excludes_request_context_when_disabled()
     {
         config(['errly.context.include_request' => false]);
@@ -213,6 +263,7 @@ class ErrorContextServiceTest extends TestCase
     public function test_it_redacts_sensitive_input_fields()
     {
         config(['errly.context.include_request' => true]);
+        config(['errly.context.include_input' => true]);
         config(['errly.context.sensitive_fields' => ['password', 'secret', 'token']]);
 
         $request = Request::create('/test', 'POST', [
@@ -345,6 +396,7 @@ class ErrorContextServiceTest extends TestCase
     public function test_it_handles_complex_nested_input_data()
     {
         config(['errly.context.include_request' => true]);
+        config(['errly.context.include_input' => true]);
         config(['errly.context.sensitive_fields' => ['password', 'nested.secret']]);
 
         $request = Request::create('/test', 'POST', [

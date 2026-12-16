@@ -93,15 +93,20 @@ class ErrorContextService
         $context = [
             'url' => $request->fullUrl(),
             'method' => $request->method(),
-            'ip' => $request->ip(),
-            'user_agent' => $request->userAgent(),
         ];
+
+        if (config('errly.context.include_client_info')) {
+            $context['ip'] = $request->ip();
+            $context['user_agent'] = $request->userAgent();
+        }
 
         if (config('errly.context.include_headers')) {
             $context['headers'] = $this->getSafeHeaders($request);
         }
 
-        $context['input'] = $this->getSafeInput($request);
+        if (config('errly.context.include_input')) {
+            $context['input'] = $this->getSafeInput($request);
+        }
 
         return $context;
     }

@@ -25,6 +25,8 @@ class ConfigurationTest extends TestCase
         $this->assertEquals(true, config('errly.context.include_user'));
         $this->assertEquals(true, config('errly.context.include_request'));
         $this->assertEquals(false, config('errly.context.include_headers'));
+        $this->assertEquals(false, config('errly.context.include_input'));
+        $this->assertEquals(false, config('errly.context.include_client_info'));
         $this->assertEquals(true, config('errly.context.include_stack_trace'));
         $this->assertEquals(2000, config('errly.context.max_stack_trace_length'));
     }
@@ -122,6 +124,8 @@ class ConfigurationTest extends TestCase
         putenv('ERRLY_INCLUDE_USER=false');
         putenv('ERRLY_INCLUDE_REQUEST=false');
         putenv('ERRLY_INCLUDE_HEADERS=true');
+        putenv('ERRLY_INCLUDE_INPUT=true');
+        putenv('ERRLY_INCLUDE_CLIENT_INFO=true');
         putenv('ERRLY_INCLUDE_STACK_TRACE=false');
         putenv('ERRLY_MAX_STACK_TRACE_LENGTH=1000');
         putenv('ERRLY_FILTER_ENVIRONMENTS=false');
@@ -146,6 +150,8 @@ class ConfigurationTest extends TestCase
         $this->assertEquals(false, config('errly.context.include_user'));
         $this->assertEquals(false, config('errly.context.include_request'));
         $this->assertEquals(true, config('errly.context.include_headers'));
+        $this->assertEquals(true, config('errly.context.include_input'));
+        $this->assertEquals(true, config('errly.context.include_client_info'));
         $this->assertEquals(false, config('errly.context.include_stack_trace'));
         $this->assertEquals(1000, config('errly.context.max_stack_trace_length'));
         $this->assertEquals(false, config('errly.filters.environments.enabled'));
@@ -168,6 +174,8 @@ class ConfigurationTest extends TestCase
         putenv('ERRLY_INCLUDE_USER');
         putenv('ERRLY_INCLUDE_REQUEST');
         putenv('ERRLY_INCLUDE_HEADERS');
+        putenv('ERRLY_INCLUDE_INPUT');
+        putenv('ERRLY_INCLUDE_CLIENT_INFO');
         putenv('ERRLY_INCLUDE_STACK_TRACE');
         putenv('ERRLY_MAX_STACK_TRACE_LENGTH');
         putenv('ERRLY_FILTER_ENVIRONMENTS');
@@ -266,6 +274,8 @@ class ConfigurationTest extends TestCase
             'context.include_user',
             'context.include_request',
             'context.include_headers',
+            'context.include_input',
+            'context.include_client_info',
             'context.include_stack_trace',
             'context.max_stack_trace_length',
             'context.sensitive_fields',
@@ -306,6 +316,8 @@ class ConfigurationTest extends TestCase
         $this->assertIsBool(config('errly.context.include_user'));
         $this->assertIsBool(config('errly.context.include_request'));
         $this->assertIsBool(config('errly.context.include_headers'));
+        $this->assertIsBool(config('errly.context.include_input'));
+        $this->assertIsBool(config('errly.context.include_client_info'));
         $this->assertIsBool(config('errly.context.include_stack_trace'));
         $this->assertIsBool(config('errly.notifications.include_server_info'));
     }

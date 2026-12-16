@@ -121,6 +121,8 @@ return [
         'include_user' => filter_var(env('ERRLY_INCLUDE_USER', true), FILTER_VALIDATE_BOOLEAN),
         'include_request' => filter_var(env('ERRLY_INCLUDE_REQUEST', true), FILTER_VALIDATE_BOOLEAN),
         'include_headers' => filter_var(env('ERRLY_INCLUDE_HEADERS', false), FILTER_VALIDATE_BOOLEAN),
+        'include_input' => filter_var(env('ERRLY_INCLUDE_INPUT', false), FILTER_VALIDATE_BOOLEAN),
+        'include_client_info' => filter_var(env('ERRLY_INCLUDE_CLIENT_INFO', false), FILTER_VALIDATE_BOOLEAN),
         'include_stack_trace' => filter_var(env('ERRLY_INCLUDE_STACK_TRACE', true), FILTER_VALIDATE_BOOLEAN),
         'max_stack_trace_length' => (int) env('ERRLY_MAX_STACK_TRACE_LENGTH', 2000),
 
